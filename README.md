@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <a href="https://ahmedyasser66.github.io/Results-Management/"><img alt="Live Demo" src="https://img.shields.io/badge/▶_جرّب_المشروع-Live_Demo-4f46e5?style=for-the-badge"></a>
+    <a href="https://ahmedyasser66.github.io/Results-Management/"><img alt="Live Demo" src="https://img.shields.io/badge/Try_the_Project-LIVE_DEMO-4f46e5?style=for-the-badge"></a>
 </p>
 
 <p align="center">
