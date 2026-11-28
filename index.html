@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>نظام إدارة النتائج</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+  <main class="container app py-4 py-lg-5">
+
+    <header class="hero d-flex align-items-center gap-3 mb-4">
+      <div class="hero-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><rect x="3" y="12" width="4" height="9" rx="1"/><rect x="10" y="6" width="4" height="15" rx="1"/><rect x="17" y="3" width="4" height="18" rx="1"/></svg>
+      </div>
+      <div>
+        <h1 class="hero-title mb-1">نظام إدارة النتائج</h1>
+        <p class="hero-sub mb-0">سجّل الطلاب، تابع المتوسطات، وراجع المتعثرين عبر لجنة الرأفة.</p>
+      </div>
+    </header>
+
+    <section class="row g-3 mb-4" aria-label="ملخص سريع">
+      <div class="col-6 col-lg-3"><div class="kpi" style="--i:0"><span class="kpi-label">عدد الطلاب</span><span class="kpi-value" id="statTotal">0</span></div></div>
+      <div class="col-6 col-lg-3"><div class="kpi" style="--i:1"><span class="kpi-label">متوسط الدرجات</span><span class="kpi-value" id="statAvg">0</span></div></div>
+      <div class="col-6 col-lg-3"><div class="kpi" style="--i:2"><span class="kpi-label">طلاب متعثرون</span><span class="kpi-value" id="statRisk">0</span></div></div>
+      <div class="col-6 col-lg-3"><div class="kpi" style="--i:3"><span class="kpi-label">متوسط الحضور</span><span class="kpi-value" id="statAttendance">0%</span></div></div>
+    </section>
+
+    <div class="row g-4 align-items-start">
+
+      <section class="col-12 col-lg-5 sticky-lg-top form-col" aria-labelledby="formTitle">
+        <div class="panel p-4">
+          <h2 class="panel-title" id="formTitle">بيانات الطالب</h2>
+
+          <div class="mb-3">
+            <label for="studentName" class="form-label">اسم الطالب</label>
+            <input type="text" id="studentName" class="form-control" placeholder="مثال: أحمد ياسر محمد أحمد عثمان" autocomplete="off">
+          </div>
+
+          <div class="row g-3 mb-3">
+            <div class="col-4">
+              <label for="mathGrade" class="form-label">الرياضيات</label>
+              <input type="number" id="mathGrade" class="form-control" placeholder="0–100" min="0" max="100">
+            </div>
+            <div class="col-4">
+              <label for="scienceGrade" class="form-label">العلوم</label>
+              <input type="number" id="scienceGrade" class="form-control" placeholder="0–100" min="0" max="100">
+            </div>
+            <div class="col-4">
+              <label for="arabicGrade" class="form-label">العربي</label>
+              <input type="number" id="arabicGrade" class="form-control" placeholder="0–100" min="0" max="100">
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <label for="attendance" class="form-label">نسبة الحضور (%)</label>
+            <input type="number" id="attendance" class="form-control" placeholder="من 0 إلى 100" min="0" max="100">
+          </div>
+
+          <div id="errorBox" class="alert alert-danger d-none" role="alert"></div>
+
+          <div class="d-grid gap-2">
+            <button type="button" id="addBtn" class="btn btn-accent btn-lg">إضافة طالب</button>
+            <button type="button" id="mercyBtn" class="btn btn-outline-accent btn-lg">تفعيل لجنة الرأفة</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="col-12 col-lg-7 d-grid gap-4">
+        <section class="panel p-4" aria-labelledby="listTitle">
+          <h2 class="panel-title" id="listTitle">الطلاب المسجّلون</h2>
+          <div id="studentsBox">
+            <p class="empty-note mb-0">لا يوجد طلاب بعد. أدخل البيانات ثم اضغط «إضافة طالب».</p>
+          </div>
+        </section>
+
+        <section class="panel p-4" aria-labelledby="reportTitle">
+          <h2 class="panel-title" id="reportTitle">التقرير النهائي للجنة الرأفة</h2>
+          <div id="reportBox">
+            <p class="empty-note mb-0">سيظهر التقرير هنا بعد تفعيل لجنة الرأفة.</p>
+          </div>
+        </section>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

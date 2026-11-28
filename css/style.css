@@ -1,0 +1,142 @@
+:root {
+  --bg: #f5f4fa;
+  --surface: #ffffff;
+  --ink: #1c1b3a;
+  --soft: #6b6a85;
+  --line: #e4e2f0;
+  --accent: #4f46e5;
+  --accent-soft: #eceaff;
+  --ok: #0f9d6b;
+  --warn: #c77d04;
+  --bad: #d6364a;
+  --radius: 16px;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+}
+
+[data-bs-theme="dark"] {
+  --bg: #12111f;
+  --surface: #1b1a2e;
+  --ink: #ecebff;
+  --soft: #9b99bb;
+  --line: #2c2a45;
+  --accent: #8b83ff;
+  --accent-soft: #2a2750;
+  --ok: #3ecf9b;
+  --warn: #f0b04a;
+  --bad: #ff6b7d;
+}
+
+body {
+  font-family: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+.app { max-width: 1120px; }
+
+/* ===== الرأس ===== */
+.hero-icon {
+  width: 52px; height: 52px; flex: none;
+  display: grid; place-items: center;
+  border-radius: 14px;
+  background: var(--accent); color: #fff;
+}
+.hero-title { font-weight: 700; font-size: clamp(1.5rem, 3.6vw, 2.1rem); letter-spacing: -.01em; }
+.hero-sub { color: var(--soft); }
+
+/* ===== مؤشرات الأداء ===== */
+.kpi {
+  display: flex; flex-direction: column; gap: .15rem;
+  padding: 1rem 1.15rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  opacity: 0; transform: translateY(14px);
+  animation: rise .6s var(--ease) forwards;
+  animation-delay: calc(var(--i) * 90ms);
+  transition: transform .25s var(--ease), border-color .25s;
+}
+.kpi:hover { transform: translateY(-3px); border-color: var(--accent); }
+.kpi-label { color: var(--soft); font-size: .9rem; }
+.kpi-value { font-size: 2rem; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* ===== البطاقات ===== */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.panel-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 1.1rem; }
+.form-col { top: 1.25rem; }
+
+.form-label { font-weight: 500; font-size: .92rem; }
+.form-control {
+  background: var(--bg); border-color: var(--line); color: var(--ink);
+  border-radius: 10px; padding: .6rem .8rem;
+  transition: border-color .2s, box-shadow .2s, background .2s;
+}
+.form-control:focus {
+  background: var(--surface); color: var(--ink);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 .22rem color-mix(in srgb, var(--accent) 22%, transparent);
+}
+.form-control::placeholder { color: var(--soft); opacity: .7; }
+
+/* ===== الأزرار ===== */
+.btn { border-radius: 12px; font-weight: 600; transition: transform .2s var(--ease), box-shadow .2s, background .2s; }
+.btn:active { transform: scale(.97); }
+.btn-accent { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn-accent:hover { background: var(--accent); color: #fff; transform: translateY(-2px); box-shadow: 0 8px 18px color-mix(in srgb, var(--accent) 35%, transparent); }
+.btn-outline-accent { border: 1.5px solid var(--accent); color: var(--accent); background: transparent; }
+.btn-outline-accent:hover { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); transform: translateY(-2px); }
+
+/* ===== رسالة الخطأ ===== */
+.alert-danger { border-radius: 10px; font-weight: 500; }
+.shake { animation: shake .45s ease; }
+
+/* ===== قائمة الطلاب ===== */
+.empty-note { color: var(--soft); }
+.student-item {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .9rem;
+  padding: .8rem 0; border-bottom: 1px solid var(--line);
+}
+.student-item:last-child { border-bottom: 0; }
+.student-item.enter { animation: slideIn .5s var(--ease); }
+.avatar {
+  width: 42px; height: 42px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--accent-soft); color: var(--accent); font-weight: 700;
+}
+.student-name { font-weight: 600; }
+.student-meta { display: flex; align-items: center; gap: .6rem; color: var(--soft); font-size: .85rem; }
+.bar { flex: 1; max-width: 120px; height: 5px; border-radius: 9px; background: var(--line); overflow: hidden; }
+.bar span { display: block; height: 100%; background: var(--accent); border-radius: 9px; transform-origin: right; animation: grow .8s var(--ease); }
+.score { text-align: center; }
+.score-num { display: block; font-weight: 700; font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+.chip { font-size: .75rem; font-weight: 600; padding: .1rem .55rem; border-radius: 99px; }
+.chip.ok { color: var(--ok); background: color-mix(in srgb, var(--ok) 14%, transparent); }
+.chip.warn { color: var(--warn); background: color-mix(in srgb, var(--warn) 16%, transparent); }
+.chip.bad { color: var(--bad); background: color-mix(in srgb, var(--bad) 14%, transparent); }
+
+/* ===== التقرير ===== */
+.reveal > * { opacity: 0; animation: rise .55s var(--ease) forwards; }
+.reveal > *:nth-child(2) { animation-delay: .08s; }
+.reveal > *:nth-child(3) { animation-delay: .16s; }
+.reveal > *:nth-child(4) { animation-delay: .24s; }
+.stat-box { border: 1px solid var(--line); border-radius: 12px; padding: .9rem 1rem; height: 100%; background: var(--bg); }
+.stat-label { color: var(--soft); font-size: .88rem; }
+.stat-value { font-size: 1.8rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.report-table { --bs-table-bg: transparent; --bs-table-color: var(--ink); --bs-table-border-color: var(--line); }
+.report-table th { color: var(--soft); font-weight: 600; }
+.gain { color: var(--ok); font-weight: 700; }
+
+/* ===== حركات ===== */
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes slideIn { from { opacity: 0; transform: translateX(24px); background: var(--accent-soft); } to { opacity: 1; transform: none; } }
+@keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes shake { 0%,100% { transform: none; } 20%,60% { transform: translateX(-7px); } 40%,80% { transform: translateX(7px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; }
+}
